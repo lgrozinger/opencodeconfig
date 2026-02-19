@@ -1,0 +1,50 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "plugin": ["@mohak34/opencode-notifier@latest"],
+    "permission": {
+	"*": "ask",
+	"bash": {
+            "wc *": "allow"
+	},
+	"external_directory": { "*": "ask" },
+	"read": { "*": "allow" },
+	"glob": "allow",
+	"edit": { "*": "ask" },
+	"websearch": "allow",
+	"webfetch": "ask",
+	"todoread": "allow",
+	"todowrite": "allow",
+    },
+    "agent": {
+	"git": {
+	    "permission": {
+		"bash": {
+		    "git push*": "deny",
+		    "git status*": "allow",
+		    "git log*": "allow",
+		    "git diff*": "allow",
+		    "git branch*": "allow",
+		    "*": "ask"
+		}
+	    }
+	},
+	"julia-documenter": {
+	    "permission": {
+		"bash": {
+		    "julia *": "allow",
+		    "*": "ask"
+		},
+		"webfetch": "allow"
+	    }
+	},
+	"julia-reviewer": {
+	    "permission": {
+		"bash": {
+		    "julia *": "allow",
+		    "*": "ask"
+		},
+		"webfetch": "allow"
+	    }
+	}
+    }
+}
